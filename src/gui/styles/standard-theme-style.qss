@@ -171,3 +171,131 @@ QScrollBar::add-page:vertical,
 QScrollBar::sub-page:vertical {
     background: transparent;
 }
+
+QWidget#widget_album_list,
+QWidget#widget_album_view {
+    background-color: rgba(43, 45, 48, 0.85);
+    border: 1px solid #43454A;
+    border-radius: 12px;
+}
+
+QLabel#label_albums_header,
+QLabel#label_album_view_title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #D4E0E4;
+    padding: 4px 6px;
+}
+
+QListWidget#list_albums {
+    background-color: rgba(30, 31, 34, 0.9);
+    color: #D4E0E4;
+    border: 1px solid #43454A;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QListWidget#list_albums::item {
+    padding: 8px 6px;
+    border-radius: 6px;
+}
+
+QListWidget#list_albums::item:selected {
+    background-color: rgba(155, 225, 93, 0.25);
+    color: #FFFFFF;
+}
+
+QListWidget#list_albums::item:hover:!selected {
+    background-color: rgba(155, 225, 93, 0.10);
+}
+
+QPushButton#button_create_album,
+QPushButton#button_import_into_album {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #9BE15D,
+        stop: 1 #7FC74C);
+    color: #14200E;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: bold;
+}
+
+QPushButton#button_create_album:hover,
+QPushButton#button_import_into_album:hover {
+    background: #A9E86C;
+}
+
+QPushButton#button_create_album:pressed,
+QPushButton#button_import_into_album:pressed {
+    background: #74B53A;
+}
+
+QPushButton#photo_thumb {
+    background-color: rgba(30, 31, 34, 0.9);
+    border: 1px solid #43454A;
+    border-radius: 10px;
+}
+
+QPushButton#photo_thumb:hover {
+    border: 1px solid #9BE15D;
+    background-color: rgba(155, 225, 93, 0.08);
+}
+
+QPushButton#photo_thumb:pressed {
+    background-color: rgba(155, 225, 93, 0.18);
+}
+
+/* --- форма ввода альбома --- */
+
+QGroupBox#group_album_meta {
+    background-color: rgba(43, 45, 48, 0.85);
+    border: 1px solid #43454A;
+    border-radius: 12px;
+    margin-top: 12px;
+    padding: 8px;
+}
+
+QGroupBox#group_album_meta::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 2px 8px;
+    color: #D4E0E4;
+    font-weight: bold;
+}
+
+QLineEdit {
+    background-color: rgba(30, 31, 34, 0.9);
+    color: #D4E0E4;
+    border: 1px solid #43454A;
+    border-radius: 6px;
+    padding: 6px 8px;
+}
+
+QLineEdit:focus {
+    border: 1px solid #9BE15D;
+}
+
+QSpinBox {
+    background-color: rgba(30, 31, 34, 0.9);
+    color: #D4E0E4;
+    border: 1px solid #43454A;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+QSpinBox:focus {
+    border: 1px solid #9BE15D;
+}
+
+/* --- область прокрутки миниатюр --- */
+
+QScrollArea#scroll_photos {
+    background: transparent;
+    border: none;
+}
+
+QWidget#scroll_photos_content {
+    background: transparent;
+}
