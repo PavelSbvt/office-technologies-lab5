@@ -3,8 +3,13 @@ from pathlib import Path
 
 from core.models import Album, Photo, Camera, Lens
 
-DB_PATH = Path("photo_archive.sqlite3")
 
+BASE_DIR = Path(__file__).resolve().parents[2]
+"""Корень проекта: src/core/database.py -> parents[0]=core, [1]=src, [2]=корень"""
+
+DB_PATH = BASE_DIR / "photo_archive.sqlite3"
+
+# набор инструкций DDL (Data Definition Language) для создания таблиц в базе данных
 DDL = """
 CREATE TABLE IF NOT EXISTS albums (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,7 +39,7 @@ CREATE TABLE IF NOT EXISTS photos (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     album_id     INTEGER NOT NULL REFERENCES albums(id) ON DELETE CASCADE,
     file_path    TEXT NOT NULL,
-    file_hash    TEXT NOT NULL UNIQUE,   -- дедупликация
+    file_hash    TEXT NOT NULL UNIQUE,
     format       TEXT NOT NULL,
     shot_at      TEXT,
     iso          INTEGER,
@@ -51,6 +56,11 @@ CREATE INDEX IF NOT EXISTS idx_photos_camera ON photos(camera_id);
 
 
 def connect(path: Path = DB_PATH) -> sqlite3.Connection:
+    """
+    Функция для подключения к базе данных
+    :param path: путь к базе данных
+    :return: подключение к базе данных
+    """
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -61,6 +71,12 @@ def connect(path: Path = DB_PATH) -> sqlite3.Connection:
 # ---------- репозиторий ----------
 
 def insert_album(conn: sqlite3.Connection, album: Album) -> int:
+    """
+    Функция для добаления альбома в базу данных
+    :param conn: соединение к бд
+    :param album: какой альбом добавить
+    :return: число, индекс альбома
+    """
     cur = conn.execute(
         "INSERT INTO albums (title, note, rating, color_mark, created_at, reminder_at) "
         "VALUES (?, ?, ?, ?, ?, ?)",
@@ -79,6 +95,13 @@ def insert_album(conn: sqlite3.Connection, album: Album) -> int:
 
 
 def get_or_create_camera(conn: sqlite3.Connection, brand: str, model: str) -> int | None:
+    """
+    Функцция для получение или создания камеры (если нет камеры, то создать)
+    :param conn: соединение с бд
+    :param brand: бренд камеры
+    :param model: модель камеры
+    :return: айдишник камеры или None, если нет камеры
+    """
     if not brand and not model:
         return None
     conn.execute(
@@ -93,6 +116,13 @@ def get_or_create_camera(conn: sqlite3.Connection, brand: str, model: str) -> in
 
 
 def get_or_create_lens(conn: sqlite3.Connection, brand: str, model: str) -> int | None:
+    """
+    Функция для получения или создания объектива в бд
+    :param conn: подключение к бд
+    :param brand: бренд объектива
+    :param model: модель объектива
+    :return: айдишник объектива
+    """
     if not brand and not model:
         return None
     conn.execute(
@@ -107,6 +137,12 @@ def get_or_create_lens(conn: sqlite3.Connection, brand: str, model: str) -> int 
 
 
 def photo_exists(conn: sqlite3.Connection, file_hash: str) -> bool:
+    """
+    Функция для выбора камеры похешу
+    :param conn: подключение к бд
+    :param file_hash: хеш для поиска
+    :return: булево, если листрока с камерой с таким хешем в бд
+    """
     row = conn.execute("SELECT 1 FROM photos WHERE file_hash=?", (file_hash,)).fetchone()
     return row is not None
 
