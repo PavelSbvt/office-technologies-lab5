@@ -6,18 +6,18 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>900</width>
-    <height>650</height>
+    <width>1100</width>
+    <height>720</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>900</width>
-    <height>650</height>
+    <width>1000</width>
+    <height>680</height>
    </size>
   </property>
   <property name="windowTitle">
-   <string>Test window</string>
+   <string>Фотоархив — лабораторная работа №5</string>
   </property>
   <widget class="QWidget" name="main_back_widget">
    <layout class="QVBoxLayout" name="main_v_layout">
@@ -39,7 +39,7 @@
        <item>
         <widget class="QLabel" name="label_title_of_program">
          <property name="text">
-          <string>Тест классификатора документов</string>
+          <string>Фотоархив — лабораторная работа №5</string>
          </property>
         </widget>
        </item>
@@ -108,123 +108,163 @@
        </attribute>
        <layout class="QVBoxLayout" name="tab_main_layout">
         <item>
-         <widget class="QWidget" name="widget" native="true">
-          <layout class="QHBoxLayout" name="horizontalLayout">
+         <widget class="QWidget" name="widget_for_choose_files" native="true">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>70</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>70</height>
+           </size>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::LeftToRight</enum>
+          </property>
+          <layout class="QHBoxLayout" name="bg_main_tab_layout">
            <item>
-            <spacer name="horizontalSpacer">
-             <property name="orientation">
-              <enum>Qt::Orientation::Horizontal</enum>
+            <widget class="QLabel" name="label_choose_files">
+             <property name="text">
+              <string>Выберите папку с фотографиями</string>
              </property>
-             <property name="sizeHint" stdset="0">
-              <size>
-               <width>40</width>
-               <height>20</height>
-              </size>
-             </property>
-            </spacer>
-           </item>
-           <item>
-            <widget class="QWidget" name="widget_for_choose_files" native="true">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="minimumSize">
-              <size>
-               <width>800</width>
-               <height>70</height>
-              </size>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>0</width>
-               <height>70</height>
-              </size>
-             </property>
-             <property name="layoutDirection">
-              <enum>Qt::LayoutDirection::LeftToRight</enum>
-             </property>
-             <layout class="QHBoxLayout" name="bg_main_tab_layout">
-              <item>
-               <widget class="QLabel" name="label_choose_files">
-                <property name="text">
-                 <string>Выберите файлы</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QPushButton" name="button_choose_files">
-                <property name="maximumSize">
-                 <size>
-                  <width>90</width>
-                  <height>35</height>
-                 </size>
-                </property>
-                <property name="text">
-                 <string>Обзор</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
             </widget>
            </item>
            <item>
-            <spacer name="horizontalSpacer_2">
-             <property name="orientation">
-              <enum>Qt::Orientation::Horizontal</enum>
-             </property>
-             <property name="sizeHint" stdset="0">
+            <widget class="QPushButton" name="button_choose_files">
+             <property name="maximumSize">
               <size>
-               <width>40</width>
-               <height>20</height>
+               <width>90</width>
+               <height>35</height>
               </size>
              </property>
-            </spacer>
+             <property name="text">
+              <string>Обзор</string>
+             </property>
+            </widget>
            </item>
           </layout>
          </widget>
         </item>
         <item>
-         <widget class="QWidget" name="widget_2" native="true">
-          <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <widget class="QWidget" name="widget_container_for_files_paths" native="true">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>70</height>
+           </size>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout_3">
            <item>
-            <widget class="QWidget" name="widget_container_for_files_paths" native="true">
+            <widget class="QLabel" name="label_title_choosed_files">
+             <property name="text">
+              <string>Выбранная папка</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_with_paths">
              <property name="minimumSize">
               <size>
-               <width>800</width>
+               <width>600</width>
                <height>70</height>
               </size>
              </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_3">
-              <item>
-               <widget class="QLabel" name="label_title_choosed_files">
-                <property name="text">
-                 <string>Выбранные документы</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_with_paths">
-                <property name="minimumSize">
-                 <size>
-                  <width>600</width>
-                  <height>70</height>
-                 </size>
-                </property>
-                <property name="text">
-                 <string>Пока нет файлов</string>
-                </property>
-                <property name="wordWrap">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-             </layout>
+             <property name="text">
+              <string>Пока нет папки</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
             </widget>
            </item>
           </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="group_album_meta">
+          <property name="title">
+           <string>Данные нового альбома</string>
+          </property>
+          <layout class="QFormLayout" name="form_album_meta">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_album_title">
+             <property name="text">
+              <string>Название альбома</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="line_album_title">
+             <property name="placeholderText">
+              <string>Например: Поездка в Карелию</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_album_note">
+             <property name="text">
+              <string>Заметка</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="line_album_note">
+             <property name="placeholderText">
+              <string>Короткое описание альбома</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_album_rating">
+             <property name="text">
+              <string>Оценка (0–10)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QSpinBox" name="spin_album_rating">
+             <property name="maximum">
+              <number>10</number>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_album_color">
+             <property name="text">
+              <string>Цветная маркировка</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="line_album_color">
+             <property name="placeholderText">
+              <string>Например: зелёный</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="button_create_album">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>42</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Создать альбом из папки</string>
+          </property>
          </widget>
         </item>
         <item>
@@ -242,10 +282,63 @@
         </item>
        </layout>
       </widget>
-      <widget class="QWidget" name="tab_debug">
+      <widget class="QWidget" name="tab_albums">
        <attribute name="title">
-        <string>Дебаг</string>
+        <string>Альбомы</string>
        </attribute>
+       <layout class="QHBoxLayout" name="albums_layout">
+        <item>
+         <widget class="QWidget" name="widget_album_list" native="true">
+          <property name="minimumSize">
+           <size>
+            <width>280</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>340</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="album_list_layout">
+           <item>
+            <widget class="QLabel" name="label_albums_header">
+             <property name="text">
+              <string>Список альбомов</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QListWidget" name="list_albums"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QWidget" name="widget_album_view" native="true">
+          <layout class="QVBoxLayout" name="album_view_layout">
+           <item>
+            <widget class="QLabel" name="label_album_view_title">
+             <property name="text">
+              <string>Выберите альбом слева</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="scroll_photos">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="QWidget" name="scroll_photos_content">
+              <layout class="QGridLayout" name="grid_photos"/>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
       </widget>
      </widget>
     </item>
