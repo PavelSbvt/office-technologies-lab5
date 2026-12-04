@@ -58,13 +58,9 @@ def import_album(conn, title: str, folder: Path, note: str = "") -> None:
 
 
 if __name__ == "__main__":
-    conn = db.connect()
-    import_album(conn, "Тестовый альбом", Path("photos"))
-    conn.close()
+    app = QApplication(sys.argv)
 
-    # app = QApplication(sys.argv)
-    #
-    # window = MainWindow()
-    # window.show()
-    #
-    # sys.exit(app.exec())
+    window = MainWindow()
+    window.show()
+
+    sys.exit(app.exec())
